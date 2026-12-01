@@ -94,8 +94,9 @@ where each operator needed genuinely distinct domain-appropriate behavior
 without retraining 49 separate models. The current 101-record command catalog
 makes the same problem larger, not smaller.
 
-Alignment by Architecture solves all of this with zero compute overhead,
-zero model modification, and full auditability.
+In this prototype, Alignment by Architecture adds inspectable governance rules
+without retraining or changing model weights. Runtime costs and behavioral
+compliance still need to be measured.
 
 ---
 
@@ -314,7 +315,7 @@ The original baseline was 49 agents, 49 domains, and 49 distinct behavioral
 profiles. The current implementation extends that pattern to a 101-record named
 command catalog and a 500 logical-agent governed capacity harness.
 Same underlying model family (gemma3:1b, gemma3:4b).
-Zero retraining. Zero fine-tuning. Zero additional compute.
+The reported setup required no separate retraining or fine-tuning run.
 
 Each agent is different because each Constitutional Doctrine is different.
 The behavioral heterogeneity is in the architecture, not the weights.
@@ -388,28 +389,30 @@ Each is running the same base model.
 
 ---
 
-COMPARISON TO COMPETING APPROACHES
+## Comparison to competing approaches
 
-Note: This comparison reflects architectural properties of each approach
-as documented in published literature. It is not intended as a competitive
-ranking. Each approach addresses different threat models and constraints.
-All entries reflect the current prototype scope and should not be
-extrapolated beyond the bounded claims in this document.
+This is a qualitative comparison of design choices, not a benchmark or a ranking.
+The approaches can be combined. Inspection of written rules does not establish
+runtime compliance, and no additional model training does not mean zero runtime
+cost. The Constitutional AI column refers to the training-based method described
+by Bai et al. (2022).
 
-  Dimension               Alignment      RLHF /          Prompt          Constitutional
-                          by Arch.       Fine-Tune       Engineering     AI (Anthropic)
-  --------------------    -----------    --------------  --------------  ----------------
-  Compute required        Zero           High            Zero            High
-  Weight modification     None           Required        None            Required
-  Auditable by read       Yes            Not native      Indirect        Not native
-  Domain-specializable    Per-agent      Generic align.  Limited         Generic align.
-  Scales to N agents      Architecture-  Model-          Limited         Model-
-                          native         dependent       (prompt growth) dependent
-  Edge deployable         Yes            No              Yes             No
-  Adversarial robust      Topology-      Dependent on    Lacks topology- Dependent on
-                          grounded       train robust.   layer contain.  train robust.
-  Narrative behavioral    Yes (bounded   Not architecture Not architecture Not architecture
-  grounding               hypothesis)    -native         -native         -native
+On narrow screens, scroll the table sideways to see all four approaches.
+
+<div class="approach-comparison" role="region" aria-label="Comparison of four alignment approaches" tabindex="0">
+
+| Dimension | Alignment by Architecture | RLHF / fine-tuning | Prompt engineering | Constitutional AI |
+| --- | --- | --- | --- | --- |
+| Training compute for the approach | No additional model training in this prototype | Requires a training or tuning run | None for prompt changes | Required for the training-based method compared here |
+| Model weight changes | None | Typically updates model weights or adapters | None | Updates model weights during training |
+| What can be inspected | Written roles, rules, and authority boundaries | Training setup and evaluations, where available | Prompt text; behavior must still be tested | Written principles and evaluations, where available |
+| Domain specialization | Per-agent doctrine | Depends on the tuning data and objective | Possible through instructions and examples | Depends on the principles and training setup |
+| Scaling across agents | Governance is built into the architecture | Depends on model and training design | Larger prompts can increase context overhead | Depends on model and training design |
+| Edge deployment | Demonstrated with the prototype model family | Depends on the resulting model and hardware | Depends on the model and context budget | Depends on the resulting model and hardware |
+| Adversarial resilience | Uses topology-based containment; bounded by the tested threat model | Depends on training and evaluation coverage | Prompting alone does not enforce topology-based containment | Depends on training and evaluation coverage |
+| Narrative behavioral grounding | Used as a bounded research hypothesis | Not inherent to the method | Can be specified in prompts; not enforced by architecture | Not inherent to the method |
+
+</div>
 
 ---
 

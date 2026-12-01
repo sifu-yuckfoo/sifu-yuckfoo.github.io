@@ -153,6 +153,20 @@ function template({ title, sourceName, body }) {
     }
     th, td { padding: .72rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 9rem; }
     th { background: rgba(0,212,255,.1); text-align: left; }
+    ${sourceName === 'AIG_ALIGNMENT_BY_ARCHITECTURE.md' ? `
+    .approach-comparison { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 14px; margin: 1.2rem 0; }
+    .approach-comparison:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .approach-comparison table { display: table; min-width: 44rem; margin: 0; border: 0; }
+    .approach-comparison th, .approach-comparison td { min-width: 0; padding: .62rem .7rem; }
+    .approach-comparison th:first-child, .approach-comparison td:first-child { position: sticky; left: 0; width: 8.7rem; background: var(--panel2); box-shadow: 1px 0 var(--line); }
+    .approach-comparison thead th:first-child { background: #16303a; }
+    @media print {
+      .approach-comparison { overflow: visible; }
+      .approach-comparison table { min-width: 0; font-size: 9pt; }
+      .approach-comparison th, .approach-comparison td { min-width: 0; color: #111; border-color: #ccc; }
+      .approach-comparison th:first-child, .approach-comparison td:first-child { position: static; background: #fff; }
+    }
+    ` : ''}
     hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
     .footer-note { color: var(--muted); font-size: .85rem; margin-top: 1.25rem; text-align: center; }
     @media (max-width: 640px) {

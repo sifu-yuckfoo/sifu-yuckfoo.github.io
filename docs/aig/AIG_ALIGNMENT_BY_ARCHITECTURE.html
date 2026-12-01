@@ -125,6 +125,20 @@
     }
     th, td { padding: .72rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; min-width: 9rem; }
     th { background: rgba(0,212,255,.1); text-align: left; }
+    
+    .approach-comparison { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: 14px; margin: 1.2rem 0; }
+    .approach-comparison:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .approach-comparison table { display: table; min-width: 44rem; margin: 0; border: 0; }
+    .approach-comparison th, .approach-comparison td { min-width: 0; padding: .62rem .7rem; }
+    .approach-comparison th:first-child, .approach-comparison td:first-child { position: sticky; left: 0; width: 8.7rem; background: var(--panel2); box-shadow: 1px 0 var(--line); }
+    .approach-comparison thead th:first-child { background: #16303a; }
+    @media print {
+      .approach-comparison { overflow: visible; }
+      .approach-comparison table { min-width: 0; font-size: 9pt; }
+      .approach-comparison th, .approach-comparison td { min-width: 0; color: #111; border-color: #ccc; }
+      .approach-comparison th:first-child, .approach-comparison td:first-child { position: static; background: #fff; }
+    }
+    
     hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
     .footer-note { color: var(--muted); font-size: .85rem; margin-top: 1.25rem; text-align: center; }
     @media (max-width: 640px) {
@@ -233,8 +247,9 @@ with behavioral instructions</li>
 where each operator needed genuinely distinct domain-appropriate behavior
 without retraining 49 separate models. The current 101-record command catalog
 makes the same problem larger, not smaller.</p>
-<p>Alignment by Architecture solves all of this with zero compute overhead,
-zero model modification, and full auditability.</p>
+<p>In this prototype, Alignment by Architecture adds inspectable governance rules
+without retraining or changing model weights. Runtime costs and behavioral
+compliance still need to be measured.</p>
 <hr>
 <p>THE ARCHITECTURE: FOUR COMPONENTS</p>
 <hr>
@@ -417,7 +432,7 @@ content. The authority grounding is structural.</p>
 profiles. The current implementation extends that pattern to a 101-record named
 command catalog and a 500 logical-agent governed capacity harness.
 Same underlying model family (gemma3:1b, gemma3:4b).
-Zero retraining. Zero fine-tuning. Zero additional compute.</p>
+The reported setup required no separate retraining or fine-tuning run.</p>
 <p>Each agent is different because each Constitutional Doctrine is different.
 The behavioral heterogeneity is in the architecture, not the weights.</p>
 <p>This is the key insight that makes multi-agent specialization viable
@@ -477,26 +492,84 @@ lists remain non-public operational documentation.</p>
 <p>Each operator is behaviorally distinct. Each has auditable doctrine.
 Each is running the same base model.</p>
 <hr>
-<p>COMPARISON TO COMPETING APPROACHES</p>
-<p>Note: This comparison reflects architectural properties of each approach
-as documented in published literature. It is not intended as a competitive
-ranking. Each approach addresses different threat models and constraints.
-All entries reflect the current prototype scope and should not be
-extrapolated beyond the bounded claims in this document.</p>
-<p>  Dimension               Alignment      RLHF /          Prompt          Constitutional
-                          by Arch.       Fine-Tune       Engineering     AI (Anthropic)</p>
-<hr>
-<p>  Compute required        Zero           High            Zero            High
-  Weight modification     None           Required        None            Required
-  Auditable by read       Yes            Not native      Indirect        Not native
-  Domain-specializable    Per-agent      Generic align.  Limited         Generic align.
-  Scales to N agents      Architecture-  Model-          Limited         Model-
-                          native         dependent       (prompt growth) dependent
-  Edge deployable         Yes            No              Yes             No
-  Adversarial robust      Topology-      Dependent on    Lacks topology- Dependent on
-                          grounded       train robust.   layer contain.  train robust.
-  Narrative behavioral    Yes (bounded   Not architecture Not architecture Not architecture
-  grounding               hypothesis)    -native         -native         -native</p>
+<h2>Comparison to competing approaches</h2>
+<p>This is a qualitative comparison of design choices, not a benchmark or a ranking.
+The approaches can be combined. Inspection of written rules does not establish
+runtime compliance, and no additional model training does not mean zero runtime
+cost. The Constitutional AI column refers to the training-based method described
+by Bai et al. (2022).</p>
+<p>On narrow screens, scroll the table sideways to see all four approaches.</p>
+<div class="approach-comparison" role="region" aria-label="Comparison of four alignment approaches" tabindex="0">
+
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Alignment by Architecture</th>
+<th>RLHF / fine-tuning</th>
+<th>Prompt engineering</th>
+<th>Constitutional AI</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training compute for the approach</td>
+<td>No additional model training in this prototype</td>
+<td>Requires a training or tuning run</td>
+<td>None for prompt changes</td>
+<td>Required for the training-based method compared here</td>
+</tr>
+<tr>
+<td>Model weight changes</td>
+<td>None</td>
+<td>Typically updates model weights or adapters</td>
+<td>None</td>
+<td>Updates model weights during training</td>
+</tr>
+<tr>
+<td>What can be inspected</td>
+<td>Written roles, rules, and authority boundaries</td>
+<td>Training setup and evaluations, where available</td>
+<td>Prompt text; behavior must still be tested</td>
+<td>Written principles and evaluations, where available</td>
+</tr>
+<tr>
+<td>Domain specialization</td>
+<td>Per-agent doctrine</td>
+<td>Depends on the tuning data and objective</td>
+<td>Possible through instructions and examples</td>
+<td>Depends on the principles and training setup</td>
+</tr>
+<tr>
+<td>Scaling across agents</td>
+<td>Governance is built into the architecture</td>
+<td>Depends on model and training design</td>
+<td>Larger prompts can increase context overhead</td>
+<td>Depends on model and training design</td>
+</tr>
+<tr>
+<td>Edge deployment</td>
+<td>Demonstrated with the prototype model family</td>
+<td>Depends on the resulting model and hardware</td>
+<td>Depends on the model and context budget</td>
+<td>Depends on the resulting model and hardware</td>
+</tr>
+<tr>
+<td>Adversarial resilience</td>
+<td>Uses topology-based containment; bounded by the tested threat model</td>
+<td>Depends on training and evaluation coverage</td>
+<td>Prompting alone does not enforce topology-based containment</td>
+<td>Depends on training and evaluation coverage</td>
+</tr>
+<tr>
+<td>Narrative behavioral grounding</td>
+<td>Used as a bounded research hypothesis</td>
+<td>Not inherent to the method</td>
+<td>Can be specified in prompts; not enforced by architecture</td>
+<td>Not inherent to the method</td>
+</tr>
+</tbody></table>
+</div>
+
 <hr>
 <p>PUBLIC RELEASE NOTE</p>
 <p>This public version describes the research and governance architecture at a
